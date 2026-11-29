@@ -54,15 +54,15 @@ will return the file as a pdf, keeping the old file.
 **Supported file types:**
 - **Photos:** .png, .jpeg, .jpg
 - **Office Documents:** .docx, .pptx, .xlsx
-- **Other:** .txt
+- **Other:** .txt, .md
 - ...all of these in uppercase and more to come!
 
 ## Roadmap
-
-- [ ] Pdf back to other type.
-- [ ] Allow markdown to pdf.
-- [ ] Allow you to move it to a different folder when changing file type.
+- [x] Allow markdown to pdf.
 - [ ] Add numbering to pdfs with the same name
+- [ ] Allow you to move it to a different folder when changing file type.
+- [ ] Pdf back to other type.
+
 
 ## Author
 
