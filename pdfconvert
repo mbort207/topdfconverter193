@@ -13,7 +13,7 @@ if [[ ! "${2,,}" == true && ! "${2,,}" == false && ! -z "$2" ]]; then
 	exit 1
 fi
 converted=false
-if [[ ${1,,} == *.png ]]; then
+if [[ "${1,,}" == *.png ]]; then
 	output="${1%.*}.pdf"
 	magick "$1" -quality 100 "$output"
 	if [ $? -eq 0 ]; then
@@ -23,7 +23,7 @@ if [[ ${1,,} == *.png ]]; then
 		echo "could not create file"
 		exit 1
 	fi
-elif [[ ${1,,} == *.jpeg || ${1,,} == *.jpg ]]; then
+elif [[ ${1,,} == *.jpeg || $"{1,,} == *.jpg ]]; then
 	output="${1%.*}.pdf"
 	magick "$1" -quality 100 "$output"
 	if [ $? -eq 0 ]; then
@@ -44,7 +44,7 @@ elif [[ ${1,,} == *.docx || ${1,,} == *.pptx || ${1,,} == *.xlsx || ${1,,} == *.
 		exit 1
 	fi
 else
-	echo "Supported file types: .png, .jpeg, .jpg, .docx, .pptx, .xlsx, .txt"
+	echo "Supported file types: .png, .jpeg, .jpg, .docx, .pptx, .xlsx, .txt, .md"
 	exit 1
 fi 
 if [[ $converted == true && "${2,,}" == true && -f "$output" ]]; then
