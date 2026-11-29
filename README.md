@@ -34,12 +34,14 @@ Don't remember your WSL password? Open powershell in Windows and run `wsl -u roo
 4. You are ready! Follow the usage below for best results!
 
 ## Usage
+Here are some examples to help get started!!
 
 ```bash
 ./pdfconvert ~/file.txt true 
 ```
-will return the txt file as a pdf, deleting the old file.
+will return the txt file as a pdf, deleting the old file, and putting the new file in the same folder as the original one.
 
+---
 Either
 ```bash
 ./pdfconvert ~/file.docx false 
@@ -48,10 +50,17 @@ or
 ```bash
 ./pdfconvert ~/file.docx
 ```
-will return the file as a pdf, keeping the old file.
+will return the file as a pdf, keeping the old file, and putting the new file in the same folder as the original one.
 
+---
+```bash
+./pdfconvert ~/file.docx false folder
+```
+will return the file as a pdf, keeping the old file, and putting the file in the specified folder.
+**The folder can be a name or any path (relative to where you run the command, or absolute like ~/Documents), and it must already exist.**
+
+---
 If the filename already exists in a folder, the program will append a "(#)" to the end. For example, if you do `./pdfconvert file.png` and there is already a `file.pdf` in the folder, pdfconvert will put the file in as `file(1).pdf`.
-
 
 **Supported file types:**
 - **Photos:** .png, .jpeg, .jpg
@@ -62,7 +71,7 @@ If the filename already exists in a folder, the program will append a "(#)" to t
 ## Roadmap
 - [x] Allow markdown to pdf.
 - [x] Add numbering to pdfs with the same name
-- [ ] Allow you to move it to a different folder when changing file type.
+- [x] Allow you to move it to a different folder when changing file type.
 - [ ] Pdf back to other type.
 
 
