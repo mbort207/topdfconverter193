@@ -33,7 +33,7 @@ elif [[ ${1,,} == *.jpeg || ${1,,} == *.jpg ]]; then
 		echo "could not create file"
 		exit 1
 	fi
-elif [[ ${1,,} == *.docx || ${1,,} == *.pptx || ${1,,} == *.xlsx || ${1,,} == *.txt ]]; then
+elif [[ ${1,,} == *.docx || ${1,,} == *.pptx || ${1,,} == *.xlsx || ${1,,} == *.txt || ${1,,} == *.md ]]; then
 	output="${1%.*}.pdf"
 	libreoffice --headless --convert-to pdf "$1" --outdir "$(dirname "$1")"
 	if [ $? -eq 0 ]; then
