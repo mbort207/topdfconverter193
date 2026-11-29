@@ -50,6 +50,8 @@ or
 ```
 will return the file as a pdf, keeping the old file.
 
+If the filename already exists in a folder, the program will append a "(#)" to the end. For example, if you do `./pdfconvert file.png` and there is already a `file.pdf` in the folder, pdfconvert will put the file in as `file(1).pdf`.
+
 
 **Supported file types:**
 - **Photos:** .png, .jpeg, .jpg
@@ -59,7 +61,7 @@ will return the file as a pdf, keeping the old file.
 
 ## Roadmap
 - [x] Allow markdown to pdf.
-- [ ] Add numbering to pdfs with the same name
+- [x] Add numbering to pdfs with the same name
 - [ ] Allow you to move it to a different folder when changing file type.
 - [ ] Pdf back to other type.
 
