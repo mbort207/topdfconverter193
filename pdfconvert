@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-if [[ ! $# -eq 1 && ! $# -eq 2 ]]; then
-	echo "Usage: ./pdfconvert ogfile true/false"
+if [[ $# -lt 1 || $# -gt 3 ]]; then
+	echo "Usage: ./pdfconvert ogfile true/false folder"
 	exit 1
 fi
 if [[ ! -f "$1" ]]; then
@@ -9,15 +9,23 @@ if [[ ! -f "$1" ]]; then
 fi
 
 if [[ ! "${2,,}" == true && ! "${2,,}" == false && ! -z "$2" ]]; then
-	echo "$2 invalid. Please type either \"true\" or \"false\" for the second argument!"
+	echo "$2 invalid. Please type either \"true\" or \"false\" for the second argument! To pick a folder, use: ./pdfconvert file false folder."
 	exit 1
 fi
+if [[ -n "$3" ]]; then
+	if [[ ! -d "$3" ]]; then 
+		echo "Folder $3 not found. try again!"
+		exit 1
+	fi
+	outdir="${3%/}"
+fi
 converted=false
+name=$(basename "${1%.*}")
 output="${1%.*}.pdf"
 counter=0
 while [[ -f "$output" ]]; do
 	counter=$((counter + 1))
-	output="${1%.*}($counter).pdf"
+	output="$outdir/$name($counter).pdf"
 done
 if [[ "${1,,}" == *.png ]]; then
 	magick "$1" -quality 100 "$output"
@@ -41,7 +49,6 @@ elif [[ ${1,,} == *.docx || ${1,,} == *.pptx || ${1,,} == *.xlsx || ${1,,} == *.
 	dir=$(mktemp -d)
 	libreoffice --headless --convert-to pdf "$1" --outdir "$dir"
 	if [ $? -eq 0 ]; then
-		name=$(basename "${1%.*}")
 		mv "$dir/$name.pdf" "$output"
 		rm -d "$dir"	
 		echo "Converted: $1 -> $output"
