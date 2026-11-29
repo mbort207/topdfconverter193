@@ -13,8 +13,13 @@ if [[ ! "${2,,}" == true && ! "${2,,}" == false && ! -z "$2" ]]; then
 	exit 1
 fi
 converted=false
+output="${1%.*}.pdf"
+counter=0
+while [[ -f "$output" ]]; do
+	counter=$((counter + 1))
+	output="${1%.*}($counter).pdf"
+done
 if [[ "${1,,}" == *.png ]]; then
-	output="${1%.*}.pdf"
 	magick "$1" -quality 100 "$output"
 	if [ $? -eq 0 ]; then
 		echo "Converted: $1 -> $output"
@@ -23,8 +28,7 @@ if [[ "${1,,}" == *.png ]]; then
 		echo "could not create file"
 		exit 1
 	fi
-elif [[ ${1,,} == *.jpeg || $"{1,,} == *.jpg ]]; then
-	output="${1%.*}.pdf"
+elif [[ "${1,,}" == *.jpeg || "${1,,}" == *.jpg ]]; then
 	magick "$1" -quality 100 "$output"
 	if [ $? -eq 0 ]; then
 		echo "Converted: $1 -> $output"
@@ -34,12 +38,16 @@ elif [[ ${1,,} == *.jpeg || $"{1,,} == *.jpg ]]; then
 		exit 1
 	fi
 elif [[ ${1,,} == *.docx || ${1,,} == *.pptx || ${1,,} == *.xlsx || ${1,,} == *.txt || ${1,,} == *.md ]]; then
-	output="${1%.*}.pdf"
-	libreoffice --headless --convert-to pdf "$1" --outdir "$(dirname "$1")"
+	dir=$(mktemp -d)
+	libreoffice --headless --convert-to pdf "$1" --outdir "$dir"
 	if [ $? -eq 0 ]; then
+		name=$(basename "${1%.*}")
+		mv "$dir/$name.pdf" "$output"
+		rm -d "$dir"	
 		echo "Converted: $1 -> $output"
 		converted=true
 	else
+		rm -d "$dir"
 		echo "could not create file"
 		exit 1
 	fi
