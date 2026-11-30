@@ -12,6 +12,7 @@ if [[ ! "${2,,}" == true && ! "${2,,}" == false && ! -z "$2" ]]; then
 	echo "$2 invalid. Please type either \"true\" or \"false\" for the second argument! To pick a folder, use: ./pdfconvert file false folder."
 	exit 1
 fi
+outdir=$(dirname "$1")
 if [[ -n "$3" ]]; then
 	if [[ ! -d "$3" ]]; then 
 		echo "Folder $3 not found. try again!"
@@ -21,7 +22,7 @@ if [[ -n "$3" ]]; then
 fi
 converted=false
 name=$(basename "${1%.*}")
-output="${1%.*}.pdf"
+output="$outdir/$name.pdf"
 counter=0
 while [[ -f "$output" ]]; do
 	counter=$((counter + 1))
